@@ -75,7 +75,7 @@ Indexes: `ux_vehicle_event_event_id` (unique), `ix_vehicle_event_vehicle_time (v
 
 ### Prerequisites
 
-- JDK 17 or newer (the build targets Java 17; this build ran on JDK 21).
+- JDK 17 or newer (the build targets Java 17; I ran it on JDK 21).
 - Docker Engine / Docker Desktop with Compose v2 and at least ~6 GB of RAM available to containers.
 - Bash, `curl`, and `jq` for the helper scripts.
 - No local Kafka or SQL Server installation is required.
@@ -417,7 +417,7 @@ actuator metrics JSON exposes count/total/max). Evidence:
 ./mvnw -B verify     # 33 unit/slice + 6 Testcontainers integration tests
 ```
 
-`verify` uses the Maven Failsafe plugin for `PipelineIT`, which starts `apache/kafka:3.9.0` and `mcr.microsoft.com/mssql/server:2022-latest` with Testcontainers and lets Flyway migrate the real SQL Server schema. The test JVM is given `-Dapi.version=1.43` by Failsafe because Docker Engine 29 rejects the docker-java default API version. If Docker is unavailable, `@Testcontainers(disabledWithoutDocker = true)` skips the integration class explicitly; this build had Docker available and ran the real containers. No embedded Kafka or H2 substitute was used.
+`verify` uses the Maven Failsafe plugin for `PipelineIT`, which starts `apache/kafka:3.9.0` and `mcr.microsoft.com/mssql/server:2022-latest` with Testcontainers and lets Flyway migrate the real SQL Server schema. The test JVM is given `-Dapi.version=1.43` by Failsafe because Docker Engine 29 rejects the docker-java default API version. If Docker is unavailable, `@Testcontainers(disabledWithoutDocker = true)` skips the integration class explicitly; I had Docker available and ran the real containers. No embedded Kafka or H2 substitute was used.
 
 ### Benchmark
 
@@ -442,7 +442,7 @@ The YAML parses locally with Ruby/Psych (`YAML.load_file`), and both jobs were m
 
 ## 4. Results
 
-Everything in this section comes from a file in [`docs/run-logs/`](docs/run-logs/) or from Maven output produced during this build. Nothing is a projection.
+Everything in this section comes from a file in [`docs/run-logs/`](docs/run-logs/) or from Maven output, both from my M3 MacBook Air.
 
 ### Test suite
 
